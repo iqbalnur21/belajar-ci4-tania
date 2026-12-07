@@ -15,9 +15,15 @@ class Komik extends BaseController
 
     public function index()
     {
+        $keyword = trim((string) $this->request->getGet('q'));
+        $komik   = ($keyword !== '')
+            ? $this->komikModel->search($keyword)
+            : $this->komikModel->getKomik();
+
         $data = [
-            'title' => 'Daftar Komik | Tania Kirana',
-            'komik' => $this->komikModel->getKomik(),
+            'title'   => 'Daftar Komik | Tania Kirana',
+            'komik'   => $komik,
+            'keyword' => $keyword,
         ];
 
         return view('komik/index', $data);

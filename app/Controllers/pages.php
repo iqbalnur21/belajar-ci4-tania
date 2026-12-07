@@ -13,7 +13,7 @@ class pages extends BaseController
 
         $data = [
             'title'      => 'Home | Tania Kirana',
-            'komik'      => array_slice($semuaKomik, 0, 4),
+            'komik'      => array_slice($semuaKomik, 0, 5),
             'totalKomik' => count($semuaKomik),
         ];
 

@@ -19,4 +19,14 @@ class KomikModel extends Model
 
         return $this->where(['slug' => $slug])->first();
     }
+
+    public function search(string $keyword): array
+    {
+        return $this->groupStart()
+            ->like('judul', $keyword)
+            ->orLike('penulis', $keyword)
+            ->orLike('penerbit', $keyword)
+            ->groupEnd()
+            ->findAll();
+    }
 }
