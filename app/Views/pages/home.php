@@ -23,9 +23,6 @@
                 <span class="portal-title-marker" aria-hidden="true"></span>
                 <div>
                     <h2 id="sorotan-heading" class="portal-panel-title">Sorotan Koleksi</h2>
-                    <p class="portal-panel-subtitle">
-                        Menampilkan <?= isset($komik) ? count($komik) : 0; ?> dari <?= esc($totalKomik ?? 0); ?> judul tersedia
-                    </p>
                 </div>
             </div>
             <a href="/komik" class="btn-accent">Lihat Semua</a>
