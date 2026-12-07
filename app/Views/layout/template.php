@@ -1,22 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= $title ?? 'webframework'; ?></title>
+    <title><?= esc($title ?? 'Tania Kirana | Koleksi Komik'); ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 
-<body>
+<body class="site-body">
+    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
 
-    <link rel="stylesheet" href="/css/style.css">
+    <header class="site-header">
+        <?= $this->include('layout/navbar'); ?>
+    </header>
 
-    <?= $this->include('layout/navbar'); ?>
+    <main id="main-content" class="site-main">
+        <?= $this->renderSection('content'); ?>
+    </main>
 
-    <?= $this->renderSection('content'); ?>
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div>
+                    <span class="footer-brand">Tania Kirana</span>
+                    <p class="footer-note mb-0">Jasa baca dan koleksi komik dunia.</p>
+                </div>
+                <nav class="footer-links" aria-label="Navigasi footer">
+                    <a href="/">Home</a>
+                    <a href="/komik">Daftar Komik</a>
+                    <a href="/pages/about">About</a>
+                    <a href="/pages/contact">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous" defer></script>
 </body>
 
 </html>
